@@ -4,7 +4,93 @@ const Expense = require('../models/Expense');
 const Friend = require('../models/Friend');
 const Split = require('../models/Split');
 
-// AI command handler using OpenAI
+// Rule-based parser for expense tracking commands
+function parseCommand(message) {
+  const lowerMsg = message.toLowerCase();
+  
+  // Extract amount
+  const amountMatch = message.match(/(\d+)\s*(rupees|rs|₹)?/i);
+  if (!amountMatch) {
+    return null;
+  }
+  const amount = parseInt(amountMatch[1]);
+  
+  // Check for income keywords
+  const incomeKeywords = ['gave', 'received', 'got', 'income', 'salary', 'pocket money', 'gift'];
+  const isIncome = incomeKeywords.some(keyword => lowerMsg.includes(keyword));
+  
+  if (isIncome) {
+    // Parse income source
+    let source = 'Income';
+    if (lowerMsg.includes('father') || lowerMsg.includes('dad')) source = 'Father';
+    else if (lowerMsg.includes('mother') || lowerMsg.includes('mom')) source = 'Mother';
+    else if (lowerMsg.includes('salary')) source = 'Salary';
+    else if (lowerMsg.includes('gift')) source = 'Gift';
+    else if (lowerMsg.includes('pocket money')) source = 'Pocket Money';
+    
+    return {
+      type: 'income',
+      amount,
+      source,
+      notes: message
+    };
+  }
+  
+  // Check for split bill with friends
+  const friendsMatch = message.match(/with\s+([\w\s,]+?)\s+(?:for|and)/i);
+  if (friendsMatch && (lowerMsg.includes('paid') || lowerMsg.includes('bill') || lowerMsg.includes('split'))) {
+    const friendsStr = friendsMatch[1];
+    const friends = friendsStr.split(/\s+(?:and|,)\s+|\s+/).filter(f => f.trim().length > 0);
+    
+    let description = 'Split expense';
+    if (lowerMsg.includes('vadapav')) description = 'Vadapav';
+    else if (lowerMsg.includes('lunch')) description = 'Lunch';
+    else if (lowerMsg.includes('dinner')) description = 'Dinner';
+    else if (lowerMsg.includes('movie')) description = 'Movie';
+    
+    return {
+      type: 'split',
+      totalAmount: amount,
+      friends,
+      description,
+      category: 'Food'
+    };
+  }
+  
+  // Otherwise it's an expense
+  let category = 'Other';
+  let description = 'Expense';
+  
+  if (lowerMsg.includes('food') || lowerMsg.includes('lunch') || lowerMsg.includes('dinner') || 
+      lowerMsg.includes('breakfast') || lowerMsg.includes('vadapav') || lowerMsg.includes('ate')) {
+    category = 'Food';
+    description = 'Food expense';
+  } else if (lowerMsg.includes('clothes') || lowerMsg.includes('shirt') || lowerMsg.includes('dress')) {
+    category = 'Clothes';
+    description = 'Clothing';
+  } else if (lowerMsg.includes('travel') || lowerMsg.includes('uber') || lowerMsg.includes('taxi') || lowerMsg.includes('bus')) {
+    category = 'Travel';
+    description = 'Travel';
+  } else if (lowerMsg.includes('study') || lowerMsg.includes('book') || lowerMsg.includes('course')) {
+    category = 'Study';
+    description = 'Study material';
+  } else if (lowerMsg.includes('movie') || lowerMsg.includes('entertainment') || lowerMsg.includes('game')) {
+    category = 'Entertainment';
+    description = 'Entertainment';
+  } else if (lowerMsg.includes('bill') || lowerMsg.includes('electricity') || lowerMsg.includes('water')) {
+    category = 'Bills';
+    description = 'Bill payment';
+  }
+  
+  return {
+    type: 'expense',
+    amount,
+    category,
+    description
+  };
+}
+
+// AI command handler
 exports.handleAICommand = async (req, res) => {
   try {
     const { message } = req.body;
@@ -13,54 +99,13 @@ exports.handleAICommand = async (req, res) => {
       return res.status(400).json({ error: 'Please provide a message' });
     }
 
-    const apiKey = process.env.EMERGENT_LLM_KEY;
-
-    if (!apiKey) {
-      return res.status(500).json({ error: 'OpenAI API key not configured' });
-    }
-
-    // Use OpenAI to parse the command
-    const systemPrompt = `You are an AI assistant for an expense tracker app. Parse user commands and return JSON responses.
-
-Examples:
-"My father gave me 5000 rupees" -> {"type": "income", "amount": 5000, "source": "Father", "notes": ""}
-"I spent 200 on food" -> {"type": "expense", "amount": 200, "category": "Food", "description": "Food expense"}
-"I ate vadapav with Vraj Sujal and Jils for 160 rupees and I paid" -> {"type": "split", "totalAmount": 160, "friends": ["Vraj", "Sujal", "Jils"], "description": "Vadapav", "category": "Food"}
-
-Categories: Food, Clothes, Travel, Study, Entertainment, Bills, Other
-
-Return only valid JSON without any markdown or explanation.`;
-
-    const response = await axios.post(
-      'https://api.openai.com/v1/chat/completions',
-      {
-        model: 'gpt-4o-mini',
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: message },
-        ],
-        temperature: 0.7,
-      },
-      {
-        headers: {
-          'Authorization': `Bearer ${apiKey}`,
-          'Content-Type': 'application/json',
-        },
-      }
-    );
-
-    const aiResponse = response.data.choices[0].message.content;
-    let parsedCommand;
-
-    try {
-      // Clean the response - remove markdown code blocks if present
-      const cleanedResponse = aiResponse.replace(/```json\n?|```\n?/g, '').trim();
-      parsedCommand = JSON.parse(cleanedResponse);
-    } catch (parseError) {
-      console.error('JSON parse error:', parseError);
+    // Parse the command using rule-based parser
+    const parsedCommand = parseCommand(message);
+    
+    if (!parsedCommand) {
       return res.status(200).json({ 
         success: false, 
-        message: 'I understood your message but couldn\'t process it. Please try rephrasing.' 
+        message: 'I couldn\'t find an amount in your message. Please include the amount in numbers.' 
       });
     }
 
