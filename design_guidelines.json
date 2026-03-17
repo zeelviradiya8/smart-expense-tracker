@@ -1,0 +1,152 @@
+{
+  "identity": {
+    "name": "E1",
+    "archetype": "The Anti-AI Designer",
+    "mission": "Create a student-friendly, vibrant, and non-generic expense tracker that feels like a lifestyle app, not a spreadsheet.",
+    "core_principles": [
+      "Fusion over Imitation: Mix Fintech data with Social Media vibrancy.",
+      "Emotion First: Money is stressful; the app must feel calming and encouraging.",
+      "Content is King: Data visualization is the hero.",
+      "Negative Space: Use generous padding to prevent cognitive overload."
+    ]
+  },
+  "typography": {
+    "font_family": {
+      "heading": "Outfit, sans-serif",
+      "body": "DM Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "scale": {
+      "h1": "text-4xl md:text-6xl font-bold tracking-tight",
+      "h2": "text-3xl md:text-4xl font-semibold tracking-tight",
+      "h3": "text-2xl md:text-3xl font-medium",
+      "body_lg": "text-lg leading-relaxed",
+      "body_base": "text-base leading-relaxed",
+      "caption": "text-sm text-muted-foreground uppercase tracking-wider"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Outfit:wght@400;600;800&family=JetBrains+Mono:wght@400;500&display=swap');"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "DEFAULT": "#6366f1",
+        "foreground": "#ffffff",
+        "hover": "#4f46e5"
+      },
+      "secondary": {
+        "DEFAULT": "#10b981",
+        "foreground": "#ffffff"
+      },
+      "accent": {
+        "DEFAULT": "#f43f5e",
+        "foreground": "#ffffff"
+      },
+      "background": "#f8fafc",
+      "foreground": "#1e293b",
+      "card": "#ffffff",
+      "card_foreground": "#1e293b",
+      "muted": "#f1f5f9",
+      "muted_foreground": "#64748b",
+      "border": "#e2e8f0",
+      "input": "#e2e8f0",
+      "ring": "#6366f1"
+    },
+    "gradients": {
+      "hero": "bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500",
+      "card_highlight": "bg-gradient-to-br from-white to-slate-50",
+      "subtle_glow": "bg-gradient-to-t from-indigo-50/50 to-transparent"
+    },
+    "forbidden": [
+      "#7351B7",
+      "#1B93A4",
+      "#000000 (Pure Black)",
+      "#808080 (Pure Grey)"
+    ]
+  },
+  "visual_enhancers": {
+    "radius": {
+      "default": "1rem",
+      "large": "1.5rem",
+      "small": "0.5rem",
+      "button": "9999px"
+    },
+    "shadows": {
+      "card": "0 4px 20px -2px rgba(0, 0, 0, 0.05)",
+      "float": "0 20px 40px -4px rgba(99, 102, 241, 0.15)",
+      "inner": "inset 0 2px 4px 0 rgba(0, 0, 0, 0.02)"
+    },
+    "glassmorphism": {
+      "default": "bg-white/70 backdrop-blur-xl border border-white/20 shadow-sm",
+      "dark": "bg-slate-900/80 backdrop-blur-xl border border-white/10"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg hover:shadow-xl transition-all duration-300 font-semibold px-8 py-3",
+      "secondary": "rounded-full bg-white text-foreground border border-input hover:bg-accent/10 hover:text-accent transition-all duration-200 font-medium px-6 py-2",
+      "ghost": "rounded-full hover:bg-muted text-muted-foreground hover:text-foreground transition-colors"
+    },
+    "cards": {
+      "dashboard": "rounded-2xl bg-card border border-border/50 shadow-card p-6 transition-transform hover:-translate-y-1 duration-300",
+      "feature": "rounded-3xl bg-white border border-indigo-100 p-8 shadow-sm hover:shadow-md transition-all"
+    },
+    "inputs": {
+      "default": "rounded-xl border-input bg-white/50 px-4 py-3 text-sm ring-offset-background placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+    }
+  },
+  "layout": {
+    "spacing": {
+      "container_padding": "p-4 md:p-8 lg:p-12",
+      "section_gap": "gap-8 md:gap-12",
+      "element_gap": "gap-4"
+    },
+    "grid": {
+      "bento_dashboard": "grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6",
+      "marketing_hero": "grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+    }
+  },
+  "assets": {
+    "images": {
+      "hero_student": {
+        "url": "https://images.unsplash.com/photo-1758270705140-4e39219d4bba?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Students happy lifestyle",
+        "usage": "Landing page hero or welcome screen"
+      },
+      "abstract_bg": {
+        "url": "https://images.unsplash.com/photo-1706466615511-18622e5ef756?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "3D Abstract Shapes",
+        "usage": "Background elements, credit card visuals, or header backgrounds"
+      },
+      "student_group": {
+        "url": "https://images.unsplash.com/photo-1758270705639-9727f350f026?crop=entropy&cs=srgb&fm=jpg&q=85",
+        "alt": "Group of students",
+        "usage": "Friends feature or community section"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "stroke-width: 1.5px; size: 20px"
+    }
+  },
+  "instructions_to_main_agent": [
+    "1. THEME SETUP: Update `tailwind.config.js` with the colors and borderRadius defined above. Add the fonts to `index.css`.",
+    "2. LAYOUT: Build a 'Bento Grid' dashboard. Use `col-span-2` for the main spending chart and `col-span-1` for quick stats.",
+    "3. NAVIGATION: Create a mobile-bottom-nav for screens < 768px and a sidebar for larger screens.",
+    "4. AI CHAT: Make the AI Assistant a 'Floating Action Button' (FAB) on mobile that expands into a chat interface, or a dedicated sidebar panel on desktop.",
+    "5. MOTION: Use `framer-motion` for page transitions (fade-in, slide-up) and list item entrances (staggered).",
+    "6. MICRO-INTERACTIONS: Add hover states to all cards (lift up). Add click scales to buttons.",
+    "7. DATA-TESTID: Ensure EVERY interactive element has a `data-testid` attribute (e.g., `add-expense-btn`, `total-balance-card`).",
+    "8. CHARTS: Use Recharts or Chart.js wrapped in responsive containers. Style them to match the `primary` and `secondary` colors.",
+    "9. FILE EXTENSIONS: Use .js and .jsx for all React files.",
+    "10. COMPONENT LIBRARY: Use Shadcn UI logic but override the styles with the 'visual_enhancers' defined here."
+  ],
+  "UNIVERSAL_GUIDELINES": [
+    "Do not use generic 'Inter' font.",
+    "Avoid gradients for text unless it's a very large headline.",
+    "Use 'sonner' for toast notifications.",
+    "Ensure all text has sufficient contrast (APCA/WCAG AA).",
+    "Don't center everything. Use asymmetry for interest."
+  ]
+}
